@@ -1,0 +1,47 @@
+        
+        
+        body{
+            background-image: url('images/blue.png') ;
+            color: white;
+            background-repeat:no-repeat ;
+            background-size: cover;
+        }
+        h1{
+            margin-bottom: 80px;
+        }
+
+        .icon{
+            height: 90px;
+            
+        }
+        .css-btn{
+            background: transparent;
+            border: 3px solid white;
+            border-radius: 10px;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-right: 20px;
+
+        }
+        .css-div{
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .reset{
+
+            background-color: white;
+            color: black;
+            font-weight: bold;
+            padding: 10px 30px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        .reset:hover{
+           background-color: greenyellow; 
+        }
+        .css-container{
+        
+            display: block;
+            text-align: center;
+        }

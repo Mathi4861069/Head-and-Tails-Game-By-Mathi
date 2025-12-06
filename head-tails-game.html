@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head and Tails</title>
+    <link rel="stylesheet" href="head-tails-game.css">
+
+</head>
+<body>
+    <div class="css-container">
+    <h1>Lets Guess Head or Tail !</h1>
+    <button onclick="startGame('head');" class="js-head css-btn"><img src="images/head.png" class="icon"></button>  
+    <button onclick="startGame('tail');" class="js-tail css-btn"><img src="images/tail.png" class="icon"></button> 
+    <button onclick="score={win:0,lose:0};" class="reset" > Reset </button> 
+    
+    <div class="js-div css-div"></div>
+    <div class="js-div2 css-div"></div>
+    </div>
+    
+    <script>
+
+    
+    let score=JSON.parse(localStorage.getItem('SaveScore'));
+
+       if(score === null)
+       {
+        score={
+            win:0,
+            lose:0
+        };
+       }
+
+        
+        function startGame(mySelect)
+        {
+            let computerSelect = computerMove();
+            console.log(computerSelect);
+            console.log(mySelect);
+
+            let result='';
+
+            if(mySelect==='head'){
+                if(computerSelect==='head'){
+                    result='You Win';
+                }
+                else{
+                    result='You lose';
+                }
+            }
+
+            if (mySelect==='tail'){
+                if(computerSelect==='tail')
+            {
+                result='You Win';
+            }
+            else{
+                result='You lose';
+            }
+            }
+            console.log(result);
+
+            localStorage.setItem('SaveScore',JSON.stringify(score));
+          
+
+             if(result==='You Win'){
+                score.win=score.win+1;
+            }
+            else if(result==='You lose'){
+                score.lose=score.lose+1;
+            }            
+            
+
+            alert(`You Guess "${mySelect}" and Computer Guess "${computerSelect}" So... You "${result}"
+            Wins:${score.win} Loses:${score.lose}`);
+
+
+            document.querySelector('.js-div').innerHTML=`You Choose <img src="images/${mySelect}.png" class="icon"> 
+                                                        Computer Choose <img src="images/${computerSelect}.png" class="icon">`;
+
+            document.querySelector('.js-div2').innerHTML=`Your Score: Wins:${score.win} Loses:${score.lose}`
+
+        }
+
+        
+
+
+       
+        function computerMove()
+        {
+           const randomNumber = Math.floor(Math.random()*10);
+           console.log(randomNumber);
+
+           let computerSelect='';
+
+           if(randomNumber>=0 && randomNumber<=5)
+           {
+            computerSelect='head';
+           }
+           else{
+            computerSelect='tail';
+           }
+
+           return computerSelect;
+
+        }
+
+    </script>
+</body>
+</html>
